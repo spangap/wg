@@ -148,9 +148,10 @@ static void wgOnPoll(const char*) {
 static void wgCliCmd(const char* args) {
     if (strcmp(args, "help") == 0) { cliPrintf("%-*s WireGuard status; up/down/keygen\n", CLI_HELP_COL, "wg [up|down|keygen]"); return; }
     if (cliWantsHelp(args)) {
-        cliPrintf("%-*s show tunnel status\n", CLI_HELP_COL, "wg");
-        cliPrintf("%-*s enable / disable the tunnel\n", CLI_HELP_COL, "wg up|down");
-        cliPrintf("%-*s generate a new private key\n", CLI_HELP_COL, "wg keygen");
+        cliPrintf("usage: wg [up|down|keygen]\n");
+        cliPrintf("  (no args)   tunnel state, public key; peer, address, endpoint when up\n");
+        cliPrintf("  up | down   enable / disable the tunnel (s.wg.enable)\n");
+        cliPrintf("  keygen      generate a new private key (secrets.wg.key + s.wg.pubkey)\n");
         return;
     }
     if (!*args) {
